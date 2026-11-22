@@ -3,171 +3,230 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Billy Bob Brouwers Ardovino</title>
-<meta name="description" content="Simona and Lieven welcome Billy Bob. A birth list, a diaper fund and a good cause.">
-<meta property="og:title" content="Billy Bob Brouwers Ardovino">
-<meta property="og:description" content="Simona and Lieven welcome Billy Bob. Three ways to celebrate with us.">
-<meta property="og:image" content="img/facade.webp">
-<link rel="icon" href="img/red-a.webp" type="image/webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,600..800,100,1&display=swap" rel="stylesheet">
+<title>Our baby | Simona &amp; Lieven</title>
+<meta name="description" content="We are overjoyed to welcome our baby. A note from Simona and Lieven, a good cause and our birth list.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F7EBC5">
+<meta property="og:title" content="We are overjoyed to welcome our baby">
+<meta property="og:description" content="A note from Simona and Lieven, a good cause and our birth list.">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="preload" href="assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Fraunces: SIL Open Font License, self-hosted (see assets/fonts/OFL-Fraunces.txt) */
+@font-face{font-family:'Fraunces';src:url(assets/fonts/fraunces-latin-full-normal.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+
 :root{
-  --teal:#20979C; --teal-deep:#0E5E63; --coral:#E36D65; --brick:#C24D46;
-  --yellow:#FFEB1B; --cream:#FCF2DD; --pink:#F4B9A9; --white:#fff;
-  --display:'Fraunces',Georgia,serif; --body:'Comfortaa','Trebuchet MS',system-ui,sans-serif;
+  --ink:#1C2D63;        /* body text, deep blue */
+  --blue:#3578C4;       /* painted-title blue, large text only */
+  --blue-deep:#2C4FA3;  /* facade blue, small text and boxes */
+  --sky:#7B9CD5;
+  --mustard:#E9B43E;
+  --red:#C73741;        /* buttons and small red text */
+  --red-soft:#E3535B;   /* large red text only */
+  --cream:#F7EBC5;
+  --cream-soft:#FBF4DC;
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;
 }
 *{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%}
-body{background:var(--white);color:var(--teal-deep);font:500 1rem/1.65 var(--body);overflow-x:hidden}
+body{background:var(--cream);color:var(--ink);font:400 1.0625rem/1.68 var(--serif);font-variation-settings:'SOFT' 60,'WONK' 0;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--teal-deep);outline-offset:4px;border-radius:10px}
-h1,h2,h3{font-family:var(--display);font-variation-settings:'SOFT' 100,'WONK' 1;font-weight:800;line-height:1.1}
+img{max-width:100%}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
+h1,h2,h3{font-weight:800;line-height:1.1;font-variation-settings:'SOFT' 100,'WONK' 1}
 
-/* painted sprigs, cut edges sit off-screen */
-.flora{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
-.flora img{position:absolute;display:block;height:auto}
-.f-top{top:-30px;right:0;width:clamp(170px,38vw,330px)}
-.f-left{top:640px;left:-14px;width:clamp(60px,9vw,110px)}
-.f-mid{top:1180px;right:0;width:clamp(110px,22vw,230px)}
-.f-red-a{top:880px;left:-34px;width:clamp(80px,12vw,130px)}
-.f-red-b{top:1500px;right:-30px;width:clamp(70px,10vw,110px)}
-.f-bottom-l{bottom:0;left:-30px;width:clamp(200px,42vw,380px)}
-.f-bottom-r{bottom:0;right:-40px;width:clamp(150px,30vw,300px);transform:scaleX(-1)}
-
-.page{position:relative;min-height:100vh}
-main{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:44px 22px clamp(240px,34vw,340px);
-  display:grid;gap:56px;grid-template-areas:"hero" "links" "cause" "sign" "facade"}
-.hero{grid-area:hero}
-.links{grid-area:links}
-.cause{grid-area:cause}
-.sign{grid-area:sign}
-.facade{grid-area:facade}
-@media(min-width:900px){
-  main{grid-template-columns:minmax(0,1fr) 340px;column-gap:64px;padding-top:64px;
-    grid-template-areas:"hero facade" "links facade" "cause facade" "sign facade";grid-template-rows:auto auto auto 1fr;align-items:start}
+/* the card, as a sheet on a cream table */
+.sheet{position:relative;max-width:680px;margin:0 auto;background:#fff;overflow:hidden;container-type:inline-size}
+@media(min-width:720px){
+  body{padding:40px 20px 56px}
+  .sheet{border-radius:6px;box-shadow:0 26px 60px -30px rgba(28,45,99,.55)}
 }
+.fl{position:absolute;height:auto;display:block;pointer-events:none;user-select:none;mix-blend-mode:multiply}
 
-/* hero */
-.hero .name{width:min(100%,520px);height:auto;display:block}
-.hero .stats{margin-top:22px}
-.hero .date{font:800 clamp(1.7rem,6vw,2.3rem)/1.1 var(--display);font-variation-settings:'SOFT' 100,'WONK' 1;color:var(--coral)}
-.hero .size{font:700 1.15rem var(--display);font-variation-settings:'SOFT' 100,'WONK' 1;color:var(--teal);margin-top:4px}
-.hero .thanks{margin-top:22px;max-width:34ch;font-size:1.05rem}
+/* hero: the back of the card */
+.hero{position:relative;text-align:center;padding:50cqw 4cqw 16cqw}
+.tagline{position:relative;font-size:clamp(1rem,3.9cqw,1.5rem);font-weight:650;color:var(--red);font-variation-settings:'SOFT' 100,'WONK' 1}
+.hero h1{position:relative;width:78cqw;margin:3.5cqw auto 0;line-height:0}
+.hero h1 img{display:block;width:100%;height:auto}
+.surname{position:relative;margin-top:5cqw;font-size:clamp(1.2rem,5.4cqw,2.3rem);font-weight:800;letter-spacing:.02em;color:var(--blue);font-variation-settings:'SOFT' 100,'WONK' 1}
+.date{position:relative;margin-top:7cqw;font-size:clamp(1.3rem,5.8cqw,2.4rem);font-weight:800;color:var(--red-soft);font-variation-settings:'SOFT' 100,'WONK' 1}
+.stats{position:relative;margin-top:1.5cqw;font-size:clamp(1rem,4cqw,1.5rem);font-weight:700;color:var(--blue-deep);font-variation-settings:'SOFT' 100,'WONK' 1}
+.hero .tl{top:0;left:0;width:38cqw}
+.hero .tr{top:0;right:0;width:54cqw}
+.hero .lb{left:0;top:86cqw;width:14cqw}
+.hero .rbell{right:0;top:84cqw;width:15cqw}
+.hero .ry{right:0;top:106cqw;width:19cqw}
 
-/* facade */
-.facade{justify-self:center;width:min(100%,300px);align-self:start}
-@media(min-width:900px){.facade{position:sticky;top:28px;width:100%}}
-.facade img{width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 18px 40px -22px rgba(14,94,99,.45)}
+/* the note */
+.note{position:relative;padding:4cqw 7cqw 14cqw}
+.arch{display:block;position:relative;width:min(62%,320px);margin:0 auto 8cqw;border-radius:999px 999px 14px 14px;overflow:hidden;line-height:0}
+.arch img{display:block;width:100%;height:auto}
+.note h2{position:relative;text-align:center;font-size:clamp(1.8rem,8cqw,2.7rem);color:var(--blue);margin-bottom:6cqw}
+.note .letter{position:relative;max-width:36em;margin:0 auto}
+.note .letter p+p{margin-top:1.05em}
+.note .rr{right:0;top:12cqw;width:14cqw}
 
-/* three windows */
-.links h2{font-size:clamp(1.5rem,4.5vw,1.9rem);color:var(--teal);margin-bottom:22px}
-.windows{display:grid;gap:22px;grid-template-columns:1fr}
-@media(min-width:560px){.windows{grid-template-columns:repeat(3,1fr);gap:16px}}
-.window{display:flex;flex-direction:column;text-decoration:none;background:var(--cream);border-radius:26px 26px 18px 18px;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease}
-.window:hover{transform:translateY(-4px);box-shadow:0 14px 28px -18px rgba(14,94,99,.55)}
-.window img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block}
-.window .text{display:flex;flex-direction:column;flex:1;padding:16px 16px 18px}
-.window h3{font-size:1.35rem;color:var(--teal)}
-.window p{font-size:.92rem;line-height:1.55;margin:6px 0 14px;flex:1}
-.btn{align-self:flex-start;display:inline-block;background:var(--brick);color:#fff;text-decoration:none;font:700 .95rem var(--body);padding:10px 18px;border-radius:999px}
-.window .btn{pointer-events:none}
-@media(max-width:559px){
-  .window{flex-direction:row;border-radius:22px 22px 18px 18px}
-  .window img{width:42%;aspect-ratio:auto;height:auto;align-self:stretch}
-}
+/* two ideas */
+.give{position:relative;background:var(--cream-soft);padding:13cqw 5cqw 14cqw}
+.give>h2{text-align:center;font-size:clamp(1.7rem,7.4cqw,2.5rem);color:var(--blue);max-width:14em;margin:0 auto 8cqw}
+.card{background:#fff;border-radius:28px;padding:7cqw 6cqw 8cqw;box-shadow:0 18px 34px -26px rgba(28,45,99,.55)}
+.card+.card{margin-top:6cqw}
+.card .arch{width:min(46%,210px);margin-bottom:6cqw}
+.card h3{text-align:center;font-size:clamp(1.6rem,7cqw,2.2rem);color:var(--blue)}
+.card .sub{text-align:center;margin:6px 0 20px;color:var(--red);font-weight:650;font-variation-settings:'SOFT' 100,'WONK' 1}
+.card p{max-width:38em;margin-inline:auto}
+.card p+p{margin-top:.9em}
+.card h4{font-size:1.05rem;font-weight:800;margin:26px 0 10px;color:var(--blue-deep);font-variation-settings:'SOFT' 100,'WONK' 1}
+.chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{background:#E8EFFB;color:var(--ink);border-radius:999px;padding:6px 14px;font-size:.95rem;line-height:1.35}
+.from-us{margin-top:24px;background:#FBEFC4;border-radius:20px;padding:18px 20px}
+.from-us p{margin:0;max-width:none}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-block;border:2px solid var(--blue-deep);color:var(--blue-deep);background:#fff;text-decoration:none;font:700 .98rem/1 var(--serif);font-variation-settings:'SOFT' 100,'WONK' 1;padding:12px 20px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
+.btn:hover{background:var(--blue-deep);color:#fff}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.btn.primary:hover{background:#A82C35;border-color:#A82C35}
+.give-box{margin-top:26px;background:var(--blue-deep);color:#fff;border-radius:22px;padding:22px 22px 24px}
+.give-box h4{margin:0 0 14px;color:#fff;font-size:1.2rem}
+.give-box dl{display:grid;gap:12px}
+.give-box dt{font-size:.9rem;opacity:.88}
+.give-box dd{font-size:1.1rem;font-weight:650}
+.give-box dd.iban{font-size:clamp(1.2rem,5.4cqw,1.65rem);font-weight:800;letter-spacing:.04em;font-feature-settings:'lnum','tnum'}
+.give-box .copy{margin-top:18px;background:var(--mustard);color:var(--ink);border:2px solid var(--mustard);font:800 .98rem/1 var(--serif);font-variation-settings:'SOFT' 100,'WONK' 1;padding:12px 20px;border-radius:999px;cursor:pointer}
+.give-box .copy:hover{background:#F3C95F;border-color:#F3C95F}
+.give-box .fine{margin:16px 0 0;font-size:.98rem;opacity:.95}
+.give-box :focus-visible{outline-color:#fff}
+.code-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:22px;padding:14px 16px;background:#E8EFFB;border-radius:18px}
+.code-row span{font-size:.95rem}
+.code-row strong{font-size:1.35rem;letter-spacing:.08em;font-weight:800;color:var(--blue-deep);font-feature-settings:'lnum','tnum'}
+.code-row .btn{margin-left:auto;padding:9px 16px;font-size:.92rem}
 
-/* good cause */
-.cause{background:var(--cream);border-radius:30px;padding:30px 22px}
-@media(min-width:560px){.cause{padding:38px 36px}}
-.cause h2{font-size:clamp(1.6rem,5vw,2.1rem);color:var(--teal);margin-bottom:14px}
-.cause p{max-width:62ch;margin-bottom:12px}
-.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
-.photos figure{aspect-ratio:3/4;border-radius:999px 999px 14px 14px;overflow:hidden;position:relative;background:linear-gradient(160deg,var(--yellow) 0,var(--pink) 100%)}
-.photos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* closing, as on the card */
+.closing{position:relative;text-align:center;padding:16cqw 6cqw 66cqw}
+.closing .line{position:relative;font-size:clamp(1.15rem,4.8cqw,1.8rem);font-weight:700;color:var(--blue-deep);font-variation-settings:'SOFT' 100,'WONK' 1;max-width:14em;margin:0 auto}
+.closing .names{position:relative;margin-top:4cqw;font-size:clamp(1.7rem,8cqw,3rem);font-weight:800;color:var(--red-soft);font-variation-settings:'SOFT' 100,'WONK' 1}
+.closing .by{right:0;bottom:0;width:54cqw}
+.closing .bb{left:30cqw;bottom:0;width:25cqw}
+.closing .bp{left:0;bottom:10cqw;width:20cqw}
 
-.sign{margin-top:-24px;font:800 1.25rem var(--display);font-variation-settings:'SOFT' 100,'WONK' 1;color:var(--teal)}
-.sign span{color:var(--coral)}
-@media(prefers-reduced-motion:reduce){.window{transition:none}.window:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
 </style>
 </head>
 <body>
-<div class="page">
-
-<div class="flora" aria-hidden="true">
-  <img class="f-top" src="img/sprig-right-b.webp" alt="">
-  <img class="f-left" src="img/sprig-left.webp" alt="">
-  <img class="f-red-a" src="img/red-a.webp" alt="">
-  <img class="f-mid" src="img/sprig-right-a.webp" alt="">
-  <img class="f-red-b" src="img/red-b.webp" alt="">
-  <img class="f-bottom-l" src="img/sprig-bottom.webp" alt="">
-  <img class="f-bottom-r" src="img/sprig-bottom.webp" alt="">
-</div>
-
-<main>
+<div class="sheet">
 
   <header class="hero">
-    <!-- The name is vector lettering taken from the birth card -->
-    <img class="name" src="img/name.svg" alt="Simona and Lieven welcome Billy Bob Brouwers Ardovino">
-    <div class="stats">
-      <p class="date">November 20, 2026</p>
-      <p class="size">3300 grams &nbsp;&middot;&nbsp; 49 cm</p>
-    </div>
-    <p class="thanks">Thank you for sharing this with us. Here are three ways to celebrate Billy Bob.</p>
+    <img class="fl tl" src="assets/img/flora-top-left.webp" alt="" width="330" height="404">
+    <img class="fl tr" src="assets/img/flora-top-right.webp" alt="" width="531" height="351">
+    <img class="fl lb" src="assets/img/flora-left-berries.webp" alt="" width="268" height="709">
+    <img class="fl rbell" src="assets/img/flora-right-bell.webp" alt="" width="215" height="230">
+    <img class="fl ry" src="assets/img/flora-right-yellow.webp" alt="" width="344" height="446">
+
+    <p class="tagline">We are overjoyed to welcome our baby</p>
+    <h1><img src="assets/img/title-xxxx.webp" alt="XXXX" width="942" height="210"></h1>
+    <p class="surname">XXXXXXX XXXXXXXX</p>
+    <p class="date">XX XXXXXXXX XXXX</p>
+    <p class="stats">XXXX grams &middot; XX cm</p>
   </header>
 
-  <section class="links" aria-labelledby="links-title">
-    <h2 id="links-title">Gift ideas</h2>
-    <div class="windows">
-      <a class="window" href="https://REPLACE-WITH-YOUR-BIRTH-LIST-LINK">
-        <img src="img/peonies.webp" alt="" width="541" height="676">
-        <span class="text">
-          <h3>Birth list</h3>
-          <p>Everything we picked out for Billy Bob, in one shop.</p>
-          <span class="btn">Open the list</span>
-        </span>
-      </a>
-      <a class="window" href="https://REPLACE-WITH-YOUR-DIAPER-FUND-LINK">
-        <img src="img/baby.webp" alt="" width="491" height="613">
-        <span class="text">
-          <h3>Diaper fund</h3>
-          <p>Give a pack of diapers, or a few euros towards them.</p>
-          <span class="btn">Chip in</span>
-        </span>
-      </a>
-      <a class="window" href="#cause">
-        <img src="img/cat.webp" alt="" width="409" height="510">
-        <span class="text">
-          <h3>A good cause</h3>
-          <p>Rather give to children who need it more? Read about the orphanage we support.</p>
-          <span class="btn">Read more</span>
-        </span>
-      </a>
-    </div>
-  </section>
+  <main>
+    <section class="note" aria-labelledby="note-title">
+      <img class="fl rr" src="assets/img/flora-right-red.webp" alt="" width="197" height="344">
+      <div class="arch"><img src="assets/img/window-family.webp" alt="Illustration of the three of us on our balcony" width="520" height="740"></div>
+      <h2 id="note-title">A little note from us</h2>
+      <div class="letter">
+        <p>Hi friends and family,</p>
+        <p>First of all: thank you. For the messages, the calls, the visits and all the good wishes. You made these past months a lot lighter.</p>
+        <p>Now the important bit. Please don&rsquo;t feel you need to give us anything. We mean it. What matters most to us is having you close: to feel that you are part of our lives and, just as much, part of our child&rsquo;s life, today and in the years to come. Drop by, have a coffee, give him a cuddle, and tell him embarrassing stories about his parents once he&rsquo;s old enough to enjoy them.</p>
+        <p>That is already the best gift we could wish for.</p>
+        <p>But we also know that some of you like to give something, and that is lovely too. If that&rsquo;s you, here are two ideas that are close to our hearts. Pick whichever feels right, or neither. We&rsquo;ll be just as happy to see you.</p>
+      </div>
+    </section>
 
-  <section class="cause" id="cause" aria-labelledby="cause-title">
-    <h2 id="cause-title">Helping children in South Africa</h2>
-    <p>[Orphanage name] in [town], South Africa, is home to [number] children. [Two or three sentences on who runs it and what they need most, such as school fees, food or beds.]</p>
-    <p>[One sentence on why this place matters to you.]</p>
-    <div class="photos">
-      <!-- Put your photos in the img folder as orphanage-1.jpg, orphanage-2.jpg, orphanage-3.jpg -->
-      <figure><img src="img/orphanage-1.jpg" alt="Children at the orphanage" onerror="this.remove()"></figure>
-      <figure><img src="img/orphanage-2.jpg" alt="The orphanage building" onerror="this.remove()"></figure>
-      <figure><img src="img/orphanage-3.jpg" alt="Children playing outside" onerror="this.remove()"></figure>
-    </div>
-    <a class="btn" href="https://REPLACE-WITH-ORPHANAGE-WEBSITE-OR-DONATION-LINK">Visit their website and donate</a>
-  </section>
+    <section class="give" aria-labelledby="give-title">
+      <h2 id="give-title">Two ideas, if you&rsquo;d like to give something</h2>
 
-  <footer class="sign">With love, <span>Simona</span> &amp; <span>Lieven</span></footer>
+      <article class="card" aria-labelledby="jcw-title">
+        <div class="arch"><img src="assets/img/window-cat.webp" alt="Illustration of a cat looking out of a window" width="415" height="515"></div>
+        <h3 id="jcw-title">Joburg Child Welfare</h3>
+        <p class="sub">Our good cause, in Johannesburg</p>
+        <p>Joburg Child Welfare (JCW) is a non-profit child protection organisation in Johannesburg, South Africa. Founded in 1909, it is one of the country&rsquo;s oldest, and it supports abused, abandoned, neglected, orphaned and vulnerable children and their families.</p>
 
-  <figure class="facade">
-    <img src="img/facade.webp" alt="Illustration of our house: two cats in the windows, peonies on the balcony, and the three of us on the first floor" width="990" height="2100">
-  </figure>
+        <h4>What they do</h4>
+        <ul class="chips">
+          <li>Social work for families</li>
+          <li>Places of safety for children in need of care</li>
+          <li>Response to gender-based violence</li>
+          <li>Meals and food parcels</li>
+          <li>Training and awareness</li>
+          <li>Community-based centres, such as the one in Eldorado Park</li>
+        </ul>
+        <p style="margin-top:16px">Their latest news looks at children with disabilities and at de-institutionalisation: helping children move out of institutions and into family and community care.</p>
 
-</main>
+        <div class="from-us">
+          <p>We know this organisation and believe strongly in the good work they do. We are in touch with them to identify specific projects, so that your donation ends up exactly where it is needed most and can do the most good.</p>
+        </div>
+
+        <div class="links">
+          <a class="btn" href="https://jhbchildwelfare.org.za/" target="_blank" rel="noopener" aria-label="Joburg Child Welfare website, opens in a new tab">Website</a>
+          <a class="btn" href="https://www.facebook.com/jhbchildwelfare.org.za/" target="_blank" rel="noopener" aria-label="Joburg Child Welfare on Facebook, opens in a new tab">Facebook</a>
+          <a class="btn" href="https://www.instagram.com/joburgchildwelfare/" target="_blank" rel="noopener" aria-label="Joburg Child Welfare on Instagram, opens in a new tab">Instagram</a>
+        </div>
+
+        <div class="give-box">
+          <h4>Give by bank transfer</h4>
+          <dl>
+            <div><dt>Account name</dt><dd>Brouwers - Ardovino</dd></div>
+            <div><dt>IBAN</dt><dd class="iban">BE80 6511 6096 8977</dd></div>
+            <div><dt>Message</dt><dd>JCW</dd></div>
+          </dl>
+          <button type="button" class="copy" data-copy="BE80 6511 6096 8977">Copy IBAN</button>
+          <p class="fine">We will gather all donations and send them to South Africa in one transfer.</p>
+        </div>
+      </article>
+
+      <article class="card" aria-labelledby="list-title">
+        <div class="arch"><img src="assets/img/window-peonies.webp" alt="Illustration of peonies on a balcony" width="545" height="640"></div>
+        <h3 id="list-title">Our birth list</h3>
+        <p class="sub">At Dreambaby</p>
+        <p>Prefer to give something for the baby? We made a list at Dreambaby with things we will really use: <span lang="nl">&ldquo;Geboortelijst van Simo et Liev&rdquo;</span>.</p>
+        <div class="links" style="justify-content:center">
+          <a class="btn primary" href="https://www.dreambaby.be/tools/geboortelijst/schenken/TGD56LLJ" target="_blank" rel="noopener" aria-label="Open our birth list at Dreambaby, opens in a new tab">Open our list</a>
+        </div>
+        <div class="code-row">
+          <span>Or go to <a href="https://www.dreambaby.be" target="_blank" rel="noopener">www.dreambaby.be</a> and enter the code</span>
+          <strong>TGD56LLJ</strong>
+          <button type="button" class="btn" data-copy="TGD56LLJ">Copy code</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="closing">
+    <img class="fl bp" src="assets/img/flora-left-pink.webp" alt="" width="337" height="729">
+    <img class="fl bb" src="assets/img/flora-bottom-berries.webp" alt="" width="294" height="353">
+    <img class="fl by" src="assets/img/flora-bottom-yellow.webp" alt="" width="567" height="511">
+    <p class="line">We would love for you to meet him</p>
+    <p class="names">Simona &amp; Lieven</p>
+  </footer>
 
 </div>
+
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.dataset.label=b.textContent;
+  b.addEventListener('click',function(){
+    var t=b.dataset.copy;
+    function done(){b.textContent='Copied';setTimeout(function(){b.textContent=b.dataset.label;},1800);}
+    function fallback(){
+      var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');
+      ta.style.cssText='position:fixed;opacity:0;top:0;left:0';document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');}catch(e){}
+      ta.remove();done();
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fallback);}else{fallback();}
+  });
+});
+</script>
 </body>
 </html>
