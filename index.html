@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Our baby | Simona &amp; Lieven</title>
-<meta name="description" content="We are overjoyed to welcome our baby. A note from Simona and Lieven, a good cause and our birth list.">
+<title>Flavio | Simona &amp; Lieven</title>
+<meta name="description" content="We are overjoyed to welcome our sweet baby Flavio. A note from Simona and Lieven, a good cause and our birth list.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#F7EBC5">
-<meta property="og:title" content="We are overjoyed to welcome our baby">
+<meta property="og:title" content="We are overjoyed to welcome our sweet baby Flavio">
 <meta property="og:description" content="A note from Simona and Lieven, a good cause and our birth list.">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="preload" href="assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -16,14 +16,13 @@
 @font-face{font-family:'Fraunces';src:url(assets/fonts/fraunces-latin-full-normal.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
 
 :root{
-  --ink:#1C2D63;        /* body text, deep blue */
-  --blue:#3578C4;       /* painted-title blue, large text only */
-  --blue-deep:#2C4FA3;  /* facade blue, small text and boxes */
-  --sky:#7B9CD5;
+  --ink:#1C2D63;
+  --blue:#456AB9;        /* the card's lettering blue, large text only */
+  --blue-deep:#2C4FA3;   /* small text, boxes, outlines */
   --mustard:#E9B43E;
-  --red:#C73741;        /* buttons and small red text */
-  --red-soft:#E3535B;   /* large red text only */
-  --cream:#F7EBC5;
+  --red:#C73741;         /* buttons, small red text */
+  --red-soft:#D95A58;    /* the card's red, large text only */
+  --cream:#F7EBC5;       /* the card's margin */
   --cream-soft:#FBF4DC;
   --serif:'Fraunces',Georgia,'Times New Roman',serif;
 }
@@ -33,183 +32,169 @@ body{background:var(--cream);color:var(--ink);font:400 1.0625rem/1.68 var(--seri
 a{color:inherit}
 img{max-width:100%}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
-h1,h2,h3{font-weight:800;line-height:1.1;font-variation-settings:'SOFT' 100,'WONK' 1}
+h1,h2{font-weight:800;line-height:1.1;font-variation-settings:'SOFT' 100,'WONK' 1}
+.soft{font-variation-settings:'SOFT' 100,'WONK' 1}
 
-/* the card, as a sheet on a cream table */
-.sheet{position:relative;max-width:680px;margin:0 auto;background:#fff;overflow:hidden;container-type:inline-size}
-@media(min-width:720px){
-  body{padding:40px 20px 56px}
-  .sheet{border-radius:6px;box-shadow:0 26px 60px -30px rgba(28,45,99,.55)}
-}
+/* the house: the front of the card, always in view */
+.house{position:fixed;top:0;left:0;right:0;height:100vh;height:100svh;z-index:0;display:flex;justify-content:center;pointer-events:none}
+.house img{display:block;height:100%;width:auto;max-width:100%;object-fit:contain;object-position:center top}
+
+/* the back of the card: panels that slide over the house */
+.panels{position:relative;z-index:1;display:grid;gap:30px;max-width:680px;margin:0 auto;padding:30vh 12px 14vh;padding-top:30svh;padding-bottom:14svh}
+.panel{position:relative;background:#fff;border-radius:26px;overflow:hidden;container-type:inline-size;box-shadow:0 20px 44px -26px rgba(28,45,99,.6)}
+.panel.soft-bg{background:var(--cream-soft)}
 .fl{position:absolute;height:auto;display:block;pointer-events:none;user-select:none;mix-blend-mode:multiply}
 
-/* hero: the back of the card */
-.hero{position:relative;text-align:center;padding:50cqw 4cqw 16cqw}
-.tagline{position:relative;font-size:clamp(1rem,3.9cqw,1.5rem);font-weight:650;color:var(--red);font-variation-settings:'SOFT' 100,'WONK' 1}
-.hero h1{position:relative;width:78cqw;margin:3.5cqw auto 0;line-height:0}
-.hero h1 img{display:block;width:100%;height:auto}
-.surname{position:relative;margin-top:5cqw;font-size:clamp(1.2rem,5.4cqw,2.3rem);font-weight:800;letter-spacing:.02em;color:var(--blue);font-variation-settings:'SOFT' 100,'WONK' 1}
-.date{position:relative;margin-top:7cqw;font-size:clamp(1.3rem,5.8cqw,2.4rem);font-weight:800;color:var(--red-soft);font-variation-settings:'SOFT' 100,'WONK' 1}
-.stats{position:relative;margin-top:1.5cqw;font-size:clamp(1rem,4cqw,1.5rem);font-weight:700;color:var(--blue-deep);font-variation-settings:'SOFT' 100,'WONK' 1}
-.hero .tl{top:0;left:0;width:38cqw}
-.hero .tr{top:0;right:0;width:54cqw}
-.hero .lb{left:0;top:86cqw;width:14cqw}
-.hero .rbell{right:0;top:84cqw;width:15cqw}
-.hero .ry{right:0;top:106cqw;width:19cqw}
+@media(min-width:900px){
+  body{padding:28px 24px 48px}
+  .layout{display:grid;grid-template-columns:auto minmax(0,680px);column-gap:56px;justify-content:center;align-items:start}
+  .house{position:sticky;top:28px;left:auto;right:auto;height:auto;width:min(34vw,calc((100svh - 56px) * .4325));aspect-ratio:1025/2370;z-index:auto;border-radius:4px;overflow:hidden;box-shadow:0 26px 60px -30px rgba(28,45,99,.6)}
+  .house img{width:100%;height:100%}
+  .panels{max-width:none;margin:0;padding:0;width:100%}
+}
 
-/* the note */
-.note{position:relative;padding:4cqw 7cqw 14cqw}
-.arch{display:block;position:relative;width:min(62%,320px);margin:0 auto 8cqw;border-radius:999px 999px 14px 14px;overflow:hidden;line-height:0}
-.arch img{display:block;width:100%;height:auto}
-.note h2{position:relative;text-align:center;font-size:clamp(1.8rem,8cqw,2.7rem);color:var(--blue);margin-bottom:6cqw}
+/* hero */
+.hero .pad{min-height:118cqw;text-align:center;padding:47cqw 6cqw 0}
+.tagline{position:relative;max-width:86%;margin:0 auto;font-size:clamp(.98rem,4.5cqw,1.5rem);font-weight:650;line-height:1.3;color:var(--red);text-wrap:balance}
+.hero h1{position:relative;width:84cqw;margin:4.5cqw auto 0;line-height:0}
+.hero h1 img{display:block;width:100%;height:auto}
+.hero .tl{top:0;left:0;width:36cqw}
+.hero .tr{top:0;right:0;width:52cqw}
+.hero .lb{left:0;top:80cqw;width:17cqw}
+.hero .rbell{right:0;top:80cqw;width:16cqw}
+.hero .ry{right:0;top:96cqw;width:26cqw}
+
+/* note */
+.note .pad{padding:12cqw 8cqw 9cqw}
+.note .rr{right:0;top:0;width:12cqw}
 .note .letter{position:relative;max-width:36em;margin:0 auto}
 .note .letter p+p{margin-top:1.05em}
-.note .rr{right:0;top:12cqw;width:14cqw}
+.note .hi{font-size:clamp(1.3rem,6cqw,1.8rem);font-weight:800;color:var(--blue);font-variation-settings:'SOFT' 100,'WONK' 1}
 
-/* two ideas */
-.give{position:relative;background:var(--cream-soft);padding:13cqw 5cqw 14cqw}
-.give>h2{text-align:center;font-size:clamp(1.7rem,7.4cqw,2.5rem);color:var(--blue);max-width:14em;margin:0 auto 8cqw}
-.card{background:#fff;border-radius:28px;padding:7cqw 6cqw 8cqw;box-shadow:0 18px 34px -26px rgba(28,45,99,.55)}
-.card+.card{margin-top:6cqw}
-.card .arch{width:min(46%,210px);margin-bottom:6cqw}
-.card h3{text-align:center;font-size:clamp(1.6rem,7cqw,2.2rem);color:var(--blue)}
-.card .sub{text-align:center;margin:6px 0 20px;color:var(--red);font-weight:650;font-variation-settings:'SOFT' 100,'WONK' 1}
-.card p{max-width:38em;margin-inline:auto}
-.card p+p{margin-top:.9em}
-.card h4{font-size:1.05rem;font-weight:800;margin:26px 0 10px;color:var(--blue-deep);font-variation-settings:'SOFT' 100,'WONK' 1}
-.chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.chips li{background:#E8EFFB;color:var(--ink);border-radius:999px;padding:6px 14px;font-size:.95rem;line-height:1.35}
-.from-us{margin-top:24px;background:#FBEFC4;border-radius:20px;padding:18px 20px}
-.from-us p{margin:0;max-width:none}
-.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+/* the two ideas */
+.idea .pad{padding:9cqw 7cqw 9cqw}
+.idea h2{font-size:clamp(1.65rem,7.4cqw,2.3rem);color:var(--blue);text-align:center}
+.idea .sub{text-align:center;margin:8px auto 20px;max-width:24em;color:var(--red);font-weight:650;line-height:1.4;font-variation-settings:'SOFT' 100,'WONK' 1}
+.idea p{max-width:38em;margin-inline:auto}
+.idea p+p{margin-top:.95em}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
 .btn{display:inline-block;border:2px solid var(--blue-deep);color:var(--blue-deep);background:#fff;text-decoration:none;font:700 .98rem/1 var(--serif);font-variation-settings:'SOFT' 100,'WONK' 1;padding:12px 20px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
 .btn:hover{background:var(--blue-deep);color:#fff}
 .btn.primary{background:var(--red);border-color:var(--red);color:#fff}
 .btn.primary:hover{background:#A82C35;border-color:#A82C35}
 .give-box{margin-top:26px;background:var(--blue-deep);color:#fff;border-radius:22px;padding:22px 22px 24px}
-.give-box h4{margin:0 0 14px;color:#fff;font-size:1.2rem}
+.give-box h3{margin:0 0 14px;font-size:1.2rem;font-weight:800;font-variation-settings:'SOFT' 100,'WONK' 1}
 .give-box dl{display:grid;gap:12px}
 .give-box dt{font-size:.9rem;opacity:.88}
 .give-box dd{font-size:1.1rem;font-weight:650}
 .give-box dd.iban{font-size:clamp(1.2rem,5.4cqw,1.65rem);font-weight:800;letter-spacing:.04em;font-feature-settings:'lnum','tnum'}
 .give-box .copy{margin-top:18px;background:var(--mustard);color:var(--ink);border:2px solid var(--mustard);font:800 .98rem/1 var(--serif);font-variation-settings:'SOFT' 100,'WONK' 1;padding:12px 20px;border-radius:999px;cursor:pointer}
 .give-box .copy:hover{background:#F3C95F;border-color:#F3C95F}
-.give-box .fine{margin:16px 0 0;font-size:.98rem;opacity:.95}
+.give-box .fine{margin:16px 0 0;font-size:.98rem}
 .give-box :focus-visible{outline-color:#fff}
 .code-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:22px;padding:14px 16px;background:#E8EFFB;border-radius:18px}
 .code-row span{font-size:.95rem}
 .code-row strong{font-size:1.35rem;letter-spacing:.08em;font-weight:800;color:var(--blue-deep);font-feature-settings:'lnum','tnum'}
 .code-row .btn{margin-left:auto;padding:9px 16px;font-size:.92rem}
 
-/* closing, as on the card */
-.closing{position:relative;text-align:center;padding:16cqw 6cqw 66cqw}
-.closing .line{position:relative;font-size:clamp(1.15rem,4.8cqw,1.8rem);font-weight:700;color:var(--blue-deep);font-variation-settings:'SOFT' 100,'WONK' 1;max-width:14em;margin:0 auto}
-.closing .names{position:relative;margin-top:4cqw;font-size:clamp(1.7rem,8cqw,3rem);font-weight:800;color:var(--red-soft);font-variation-settings:'SOFT' 100,'WONK' 1}
-.closing .by{right:0;bottom:0;width:54cqw}
-.closing .bb{left:30cqw;bottom:0;width:25cqw}
-.closing .bp{left:0;bottom:10cqw;width:20cqw}
+/* closing */
+.closing .pad{min-height:108cqw;text-align:center;padding:12cqw 7cqw 0}
+.closing .thanks{position:relative;max-width:20em;margin:0 auto;font-size:clamp(1.1rem,5.2cqw,1.6rem);font-weight:700;line-height:1.3;color:var(--blue);font-variation-settings:'SOFT' 100,'WONK' 1;text-wrap:balance}
+.closing .soon{position:relative;margin-top:5cqw;font-size:clamp(1rem,4.4cqw,1.4rem);font-weight:600;color:var(--blue-deep);font-variation-settings:'SOFT' 100,'WONK' 1}
+.closing .names{position:relative;margin-top:2cqw;font-size:clamp(1.8rem,9cqw,3rem);font-weight:800;color:var(--red-soft);font-variation-settings:'SOFT' 100,'WONK' 1}
+.closing .bp{left:0;bottom:0;width:23cqw}
+.closing .bb{left:30cqw;bottom:0;width:24cqw}
+.closing .by{right:0;bottom:0;width:46cqw}
 
 @media(prefers-reduced-motion:reduce){.btn{transition:none}}
 </style>
 </head>
 <body>
-<div class="sheet">
+<div class="layout">
 
-  <header class="hero">
-    <img class="fl tl" src="assets/img/flora-top-left.webp" alt="" width="330" height="404">
-    <img class="fl tr" src="assets/img/flora-top-right.webp" alt="" width="531" height="351">
-    <img class="fl lb" src="assets/img/flora-left-berries.webp" alt="" width="268" height="709">
-    <img class="fl rbell" src="assets/img/flora-right-bell.webp" alt="" width="215" height="230">
-    <img class="fl ry" src="assets/img/flora-right-yellow.webp" alt="" width="344" height="446">
+  <div class="house" aria-hidden="true">
+    <img src="assets/img/house.webp" alt="" width="1025" height="2370">
+  </div>
 
-    <p class="tagline">We are overjoyed to welcome our baby</p>
-    <h1><img src="assets/img/title-xxxx.webp" alt="XXXX" width="942" height="210"></h1>
-    <p class="surname">XXXXXXX XXXXXXXX</p>
-    <p class="date">XX XXXXXXXX XXXX</p>
-    <p class="stats">XXXX grams &middot; XX cm</p>
-  </header>
+  <main class="panels">
 
-  <main>
-    <section class="note" aria-labelledby="note-title">
+    <header class="panel hero">
+      <img class="fl tl" src="assets/img/flora-top-left.webp" alt="" width="338" height="405">
+      <img class="fl tr" src="assets/img/flora-top-right.webp" alt="" width="531" height="351">
+      <img class="fl lb" src="assets/img/flora-left-berries.webp" alt="" width="285" height="581">
+      <img class="fl rbell" src="assets/img/flora-right-bell.webp" alt="" width="195" height="214">
+      <img class="fl ry" src="assets/img/flora-right-yellow.webp" alt="" width="352" height="470">
+      <div class="pad">
+      <p class="tagline">We are overjoyed to welcome our sweet baby</p>
+      <h1><img src="assets/img/title-flavio.webp" alt="Flavio" width="1017" height="197"></h1>
+      </div>
+    </header>
+
+    <section class="panel note" aria-label="A note from Simona and Lieven">
       <img class="fl rr" src="assets/img/flora-right-red.webp" alt="" width="197" height="344">
-      <div class="arch"><img src="assets/img/window-family.webp" alt="Illustration of the three of us on our balcony" width="520" height="740"></div>
-      <h2 id="note-title">A little note from us</h2>
-      <div class="letter">
-        <p>Hi friends and family,</p>
-        <p>First of all: thank you. For the messages, the calls, the visits and all the good wishes. You made these past months a lot lighter.</p>
-        <p>Now the important bit. Please don&rsquo;t feel you need to give us anything. We mean it. What matters most to us is having you close: to feel that you are part of our lives and, just as much, part of our child&rsquo;s life, today and in the years to come. Drop by, have a coffee, give him a cuddle, and tell him embarrassing stories about his parents once he&rsquo;s old enough to enjoy them.</p>
-        <p>That is already the best gift we could wish for.</p>
-        <p>But we also know that some of you like to give something, and that is lovely too. If that&rsquo;s you, here are two ideas that are close to our hearts. Pick whichever feels right, or neither. We&rsquo;ll be just as happy to see you.</p>
+      <div class="pad"><div class="letter">
+        <p class="hi">Hi friends and family,</p>
+        <p>Thank you so much for your warmth and presence: the good wishes, messages, calls and visits all mean a lot to us!</p>
+        <p>Many of you have shared their wish to offer a present to Flavio. We really meant it when we say that your presence and love are the most important thing and the best gift we could wish for &ndash; nothing else is needed!</p>
+        <p>But we also know how it feels when a new baby is born: one wants to celebrate that miracle and that is lovely, too &#128522; If that&rsquo;s you, here are two suggestions you could consider, if you wish.</p>
+      </div></div>
+    </section>
+
+    <section class="panel soft-bg idea" aria-labelledby="jcw-title">
+      <div class="pad">
+      <h2 id="jcw-title">Joburg Child Welfare</h2>
+      <p class="sub">A suggestion for a donation to a special place, close to our heart.</p>
+      <p>Joburg Child Welfare (JCW) is a non-profit child protection organisation in Johannesburg, South Africa. Founded in 1909, it is one of the country&rsquo;s oldest, and it supports abused, abandoned, neglected, orphaned and vulnerable children and their families.</p>
+      <p>JCW does social work for families, including as an accredited Child Protection Organisation and Adoption Agency, provides places of safety for children in need of care, runs training and awareness programmes including to counter gender-based violence, and operates several Community-based centres for children in Johannesburg.</p>
+      <p>We know this organisation and believe strongly in the good work they do. We are in touch with them to identify specific projects, so that your donation ends up exactly where it is needed most and can do the most good.</p>
+
+      <div class="links">
+        <a class="btn" href="https://jhbchildwelfare.org.za/" target="_blank" rel="noopener" aria-label="Joburg Child Welfare website, opens in a new tab">Website</a>
+        <a class="btn" href="https://www.facebook.com/jhbchildwelfare.org.za/" target="_blank" rel="noopener" aria-label="Joburg Child Welfare on Facebook, opens in a new tab">Facebook</a>
+        <a class="btn" href="https://www.instagram.com/joburgchildwelfare/" target="_blank" rel="noopener" aria-label="Joburg Child Welfare on Instagram, opens in a new tab">Instagram</a>
+      </div>
+
+      <div class="give-box">
+        <h3>Give by bank transfer</h3>
+        <dl>
+          <div><dt>Account name</dt><dd>Brouwers - Ardovino</dd></div>
+          <div><dt>IBAN</dt><dd class="iban">BE80 6511 6096 8977</dd></div>
+          <div><dt>Message</dt><dd>Donation JCW</dd></div>
+        </dl>
+        <button type="button" class="copy" data-copy="BE80 6511 6096 8977">Copy IBAN</button>
+        <p class="fine">We will gather all donations and send them to JCW in South Africa in one transfer, as this is the easiest for them.</p>
+      </div>
       </div>
     </section>
 
-    <section class="give" aria-labelledby="give-title">
-      <h2 id="give-title">Two ideas, if you&rsquo;d like to give something</h2>
-
-      <article class="card" aria-labelledby="jcw-title">
-        <div class="arch"><img src="assets/img/window-cat.webp" alt="Illustration of a cat looking out of a window" width="415" height="515"></div>
-        <h3 id="jcw-title">Joburg Child Welfare</h3>
-        <p class="sub">Our good cause, in Johannesburg</p>
-        <p>Joburg Child Welfare (JCW) is a non-profit child protection organisation in Johannesburg, South Africa. Founded in 1909, it is one of the country&rsquo;s oldest, and it supports abused, abandoned, neglected, orphaned and vulnerable children and their families.</p>
-
-        <h4>What they do</h4>
-        <ul class="chips">
-          <li>Social work for families</li>
-          <li>Places of safety for children in need of care</li>
-          <li>Response to gender-based violence</li>
-          <li>Meals and food parcels</li>
-          <li>Training and awareness</li>
-          <li>Community-based centres, such as the one in Eldorado Park</li>
-        </ul>
-        <p style="margin-top:16px">Their latest news looks at children with disabilities and at de-institutionalisation: helping children move out of institutions and into family and community care.</p>
-
-        <div class="from-us">
-          <p>We know this organisation and believe strongly in the good work they do. We are in touch with them to identify specific projects, so that your donation ends up exactly where it is needed most and can do the most good.</p>
-        </div>
-
-        <div class="links">
-          <a class="btn" href="https://jhbchildwelfare.org.za/" target="_blank" rel="noopener" aria-label="Joburg Child Welfare website, opens in a new tab">Website</a>
-          <a class="btn" href="https://www.facebook.com/jhbchildwelfare.org.za/" target="_blank" rel="noopener" aria-label="Joburg Child Welfare on Facebook, opens in a new tab">Facebook</a>
-          <a class="btn" href="https://www.instagram.com/joburgchildwelfare/" target="_blank" rel="noopener" aria-label="Joburg Child Welfare on Instagram, opens in a new tab">Instagram</a>
-        </div>
-
-        <div class="give-box">
-          <h4>Give by bank transfer</h4>
-          <dl>
-            <div><dt>Account name</dt><dd>Brouwers - Ardovino</dd></div>
-            <div><dt>IBAN</dt><dd class="iban">BE80 6511 6096 8977</dd></div>
-            <div><dt>Message</dt><dd>JCW</dd></div>
-          </dl>
-          <button type="button" class="copy" data-copy="BE80 6511 6096 8977">Copy IBAN</button>
-          <p class="fine">We will gather all donations and send them to South Africa in one transfer.</p>
-        </div>
-      </article>
-
-      <article class="card" aria-labelledby="list-title">
-        <div class="arch"><img src="assets/img/window-peonies.webp" alt="Illustration of peonies on a balcony" width="545" height="640"></div>
-        <h3 id="list-title">Our birth list</h3>
-        <p class="sub">At Dreambaby</p>
-        <p>Prefer to give something for the baby? We made a list at Dreambaby with things we will really use: <span lang="nl">&ldquo;Geboortelijst van Simo et Liev&rdquo;</span>.</p>
-        <div class="links" style="justify-content:center">
-          <a class="btn primary" href="https://www.dreambaby.be/tools/geboortelijst/schenken/TGD56LLJ" target="_blank" rel="noopener" aria-label="Open our birth list at Dreambaby, opens in a new tab">Open our list</a>
-        </div>
-        <div class="code-row">
-          <span>Or go to <a href="https://www.dreambaby.be" target="_blank" rel="noopener">www.dreambaby.be</a> and enter the code</span>
-          <strong>TGD56LLJ</strong>
-          <button type="button" class="btn" data-copy="TGD56LLJ">Copy code</button>
-        </div>
-      </article>
+    <section class="panel soft-bg idea" aria-labelledby="list-title">
+      <div class="pad">
+      <h2 id="list-title">Our birth list</h2>
+      <p class="sub">At Dreambaby</p>
+      <p>Prefer to give something directly to our baby? We made a list at Dreambaby with things we will really use: <span lang="nl">&ldquo;Geboortelijst van Simo et Liev&rdquo;</span>.</p>
+      <div class="links">
+        <a class="btn primary" href="https://www.dreambaby.be/tools/geboortelijst/schenken/TGD56LLJ" target="_blank" rel="noopener" aria-label="Open our birth list at Dreambaby, opens in a new tab">Open our list</a>
+      </div>
+      <div class="code-row">
+        <span>Or go to <a href="https://www.dreambaby.be" target="_blank" rel="noopener">www.dreambaby.be</a> and enter the code</span>
+        <strong>TGD56LLJ</strong>
+        <button type="button" class="btn" data-copy="TGD56LLJ">Copy code</button>
+      </div>
+      </div>
     </section>
+
+    <footer class="panel closing">
+      <img class="fl bp" src="assets/img/flora-left-pink.webp" alt="" width="336" height="729">
+      <img class="fl bb" src="assets/img/flora-bottom-berries.webp" alt="" width="294" height="353">
+      <img class="fl by" src="assets/img/flora-bottom-yellow.webp" alt="" width="567" height="511">
+      <div class="pad">
+      <p class="thanks"><span lang="it">Grazie mille</span>, <span lang="nl">hartelijk dank</span>, thank you so much, <span lang="fr">merci beaucoup</span>!</p>
+      <p class="soon">We hope to see you soon,</p>
+      <p class="names">Simona &amp; Lieven</p>
+      </div>
+    </footer>
+
   </main>
-
-  <footer class="closing">
-    <img class="fl bp" src="assets/img/flora-left-pink.webp" alt="" width="337" height="729">
-    <img class="fl bb" src="assets/img/flora-bottom-berries.webp" alt="" width="294" height="353">
-    <img class="fl by" src="assets/img/flora-bottom-yellow.webp" alt="" width="567" height="511">
-    <p class="line">We would love for you to meet him</p>
-    <p class="names">Simona &amp; Lieven</p>
-  </footer>
-
 </div>
 
 <script>
